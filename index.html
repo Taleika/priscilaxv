@@ -329,6 +329,8 @@
 </head>
 
 <body>
+<audio id="bg-music" src="images/music.mp3" preload="none" loop></audio>
+<button id="music-btn" type="button" aria-label="Reproducir música" aria-pressed="false" style="display:grid;place-items:center;color:white"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
   
 
   <nav class="top-nav">
@@ -385,7 +387,7 @@
 
       <article class="event-item">
         <h3>Horario</h3>
-        <p>21:30 h</p>
+        <p>21:00 h</p>
       </article>
 
       <article class="event-item">
@@ -441,9 +443,9 @@
   <section id="instagram" class="fade-in">
     <span class="eyebrow" style="color: var(--powder);">Instagram</span>
 
-    <h2 class="section-title insta-user">Compartí tus momentos</h2>
+    <h2 class="section-title insta-user"><a href="https://www.instagram.com/priiherrera/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">@priiherrera</a></h2>
 
-    <p class="text-block">Compartí tus fotos de la noche en Instagram.</p>
+    <p class="text-block">Etiquetame en tus fotos.</p>
   </section>
 
   <section id="canciones" class="fade-in">
@@ -466,7 +468,7 @@
 
   <script src="config.js"></script>
   <script>
-    const eventDate = new Date("2027-01-16T21:30:00-03:00");
+    const eventDate = new Date("2027-01-16T21:00:00-03:00");
 
     function updateCountdown() {
       const now = new Date();
@@ -524,6 +526,7 @@ function addSong(){if(rows.children.length>=5)return;const row=document.createEl
 function send(payload){return new Promise((resolve,reject)=>{const endpoint=window.PRISCILA_ENDPOINT;if(!endpoint||!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint)){reject(Error('Los formularios todavía no están habilitados.'));return}const requestId=crypto.randomUUID();const frame=document.createElement('iframe');frame.name='response_'+requestId;frame.hidden=true;document.body.append(frame);const post=document.createElement('form');post.method='POST';post.action=endpoint;post.target=frame.name;post.hidden=true;for(const [name,value] of Object.entries({requestId,payload:JSON.stringify(payload)})){const input=document.createElement('input');input.name=name;input.value=value;post.append(input)}document.body.append(post);let timer;function finish(ok,msg){clearTimeout(timer);window.removeEventListener('message',receive);post.remove();frame.remove();ok?resolve(msg):reject(Error(msg))}function receive(e){let host;try{host=new URL(e.origin).hostname}catch{return}if(host!=='script.google.com'&&host!=='script.googleusercontent.com'&&!host.endsWith('.googleusercontent.com'))return;if(e.data?.source!=='priscila-xv'||e.data.requestId!==requestId)return;finish(e.data.ok,e.data.message)}window.addEventListener('message',receive);timer=setTimeout(()=>finish(false,'No pudimos verificar el envío. Consultá antes de repetirlo.'),25000);post.submit()})}
 async function submit(form,payload){const status=form.querySelector('[role=status]'),button=form.querySelector('[type=submit]');button.disabled=true;status.textContent='Enviando…';try{status.textContent=await send(payload);form.reset();if(form===songs){rows.replaceChildren();addSong()}else{document.querySelectorAll('.choice').forEach(x=>x.setAttribute('aria-pressed','false'));button.hidden=true}}catch(e){status.textContent=e.message}finally{button.disabled=false}}
 rsvp.addEventListener('submit',e=>{e.preventDefault();const data=Object.fromEntries(new FormData(rsvp));if(data.asistencia==='No'){data.alimentacion='';data.detalle=''}submit(rsvp,{tipo:'asistencia',...data})});document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{rsvp.querySelector('[type=submit]').hidden=false}));songs.addEventListener('submit',e=>{e.preventDefault();submit(songs,{tipo:'canciones',canciones:[...rows.children].map(row=>({cancion:row.querySelector('[name=cancion]').value,artista:row.querySelector('[name=artista]').value}))})});
-  </script>
+  const music=document.querySelector('#bg-music'),musicBtn=document.querySelector('#music-btn');function syncMusic(){const playing=!music.paused;musicBtn.setAttribute('aria-pressed',String(playing));musicBtn.setAttribute('aria-label',playing?'Pausar música':'Reproducir música');musicBtn.querySelector('path').setAttribute('d',playing?'M6 5h4v14H6z M14 5h4v14h-4z':'M8 5v14l11-7z');}musicBtn.addEventListener('click',async()=>{if(!music.paused)music.pause();else try{await music.play()}catch{musicBtn.setAttribute('aria-label','Música no disponible; tocar para reintentar')} });music.addEventListener('play',syncMusic);music.addEventListener('pause',syncMusic);
+</script>
 </body>
 </html>
