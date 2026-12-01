@@ -1,2 +1,1 @@
-// Pegar aquí la URL /exec de la aplicación web de Google Apps Script.
-window.PRISCILA_ENDPOINT = '';
+window.PRISCILA_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyBUpAC0VrZlQjqqkqBPcQHbMfSTCqdZ0fEhZAfosOumcSC9eoqwX8Sx_A3fhkZVMnD/exec';
