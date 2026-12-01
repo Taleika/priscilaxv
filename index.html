@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Invitación Priscila Mis XV</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light only">
+
+  <meta property="og:title" content="Priscila · Mis XV">
+  <meta property="og:description" content="Hay momentos únicos que merecen ser compartidos. ¡Me encantaría que seas parte de este día tan especial!.">
+  <meta property="og:image" content="https://taleika.github.io/priscilaxv/images/073%20PORTADA.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://taleika.github.io/priscilaxv">
+  <meta property="og:type" content="website">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Priscila · Mis XV">
+  <meta name="twitter:description" content="Hay momentos únicos que merecen ser compartidos. ¡Me encantaría que seas parte de este día tan especial!.">
+  <meta name="twitter:image" content="https://taleika.github.io/priscilaxv/images/073%20PORTADA.jpg">
+
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600;6..96,700&family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --beige: #DDF3FC;
+      --black: #0B2638;
+      --bordeaux: #247BA0;
+      --powder: #A9DDF2;
+      --white: #FFFFFF;
+      --line: rgba(11, 38, 56, 0.20);
+      --dior-dark: #12384D;
+      --dior-gold: #8ED3EC;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: var(--beige);
+      color: var(--black);
+      font-family: 'Montserrat', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    a { color: inherit; }
+
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      padding: 18px 4vw;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      font-size: .62rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--white);
+      background: linear-gradient(to bottom, rgba(11,38,56,.68), transparent);
+      white-space: nowrap;
+    }
+
+    .top-nav a { text-decoration: none; opacity: .9; }
+    .top-nav a:hover { opacity: 1; color: var(--powder); }
+
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background: url('images/073%20PORTADA.jpg') center center/cover no-repeat;
+      padding: 110px 20px 60px;
+    }
+
+    .hero-content {
+      position: relative;
+      color: var(--white);
+      max-width: 900px;
+      animation: fadeInSlow 1.6s ease both;
+    }
+
+    .hero h1 {
+      font-family: 'Bodoni Moda', serif;
+      font-size: clamp(3.2rem, 10vw, 7.2rem);
+      font-weight: 600;
+      letter-spacing: .04em;
+      margin: 0;
+      line-height: .95;
+    }
+
+    .hero .sub {
+      font-family: 'Cormorant Garamond', serif;
+      text-transform: uppercase;
+      font-size: .95rem;
+      letter-spacing: .62em;
+      margin: 18px 0 26px;
+    }
+
+    .hero .quote {
+      font-size: 1.06rem;
+      letter-spacing: .06em;
+      font-weight: 300;
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 76px 8vw;
+      position: relative;
+    }
+
+    #evento .event-grid {
+      text-align: center;
+      justify-items: center;
+    }
+
+    #regalos { padding-bottom: 48px; }
+    #galeria { padding-top: 48px; }
+    #asistencia { padding-bottom: 54px; }
+    #dresscode { padding-top: 54px; }
+
+    .section-title {
+      margin: 0 0 26px;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 500;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow {
+      display: block;
+      text-align: center;
+      margin-bottom: 8px;
+      font-size: .7rem;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--bordeaux);
+    }
+
+    .countdown-wrap {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(68px, 1fr));
+      gap: 16px;
+      max-width: 740px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .count-item strong {
+      font-family: 'Bodoni Moda', serif;
+      display: block;
+      font-size: clamp(2rem, 4.3vw, 3.2rem);
+      font-weight: 500;
+    }
+
+    .count-item span {
+      text-transform: uppercase;
+      font-size: .68rem;
+      letter-spacing: .28em;
+    }
+
+    .event-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px 46px;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .event-item h3 {
+      margin: 0 0 8px;
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: .08em;
+      font-size: 1.25rem;
+      color: var(--bordeaux);
+      text-transform: uppercase;
+    }
+
+    .event-item p { margin: 0; line-height: 1.7; }
+
+    .btn {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 12px 26px;
+      background: var(--black);
+      color: var(--beige);
+      border: 1px solid var(--black);
+      text-decoration: none;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      font-size: .72rem;
+      transition: all .45s ease;
+    }
+
+    .btn:hover {
+      background: var(--bordeaux);
+      border-color: var(--bordeaux);
+      color: var(--white);
+    }
+
+    .text-block {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .gallery img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      filter: grayscale(.25) sepia(.15) contrast(1.03);
+      transition: transform .7s ease, filter .7s ease;
+      cursor: pointer;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.03);
+      filter: grayscale(0) sepia(.08);
+    }
+
+    #instagram {
+      background: linear-gradient(rgba(11,38,56,.55), rgba(11,38,56,.55)),
+        url('images/149%20IG.jpg') center/cover no-repeat;
+      color: var(--white);
+      text-align: center;
+    }
+
+    .insta-user { margin-top: 28px; }
+
+    footer {
+      background: var(--black);
+      color: var(--beige);
+      text-align: center;
+      padding: 36px 20px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-size: .7rem;
+    }
+
+    #music-btn {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      width: 56px;
+      height: 56px;
+      z-index: 30;
+      cursor: pointer;
+      opacity: .92;
+      background: radial-gradient(circle at 30% 30%, #2a2a2a, var(--dior-dark));
+      border: 1px solid var(--dior-gold);
+      border-radius: 50%;
+      padding: 12px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, .35);
+      transition: transform .35s ease, opacity .35s ease, box-shadow .35s ease;
+    }
+
+    #music-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, .42);
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .modal img {
+      max-width: 90%;
+      max-height: 90%;
+    }
+
+    #dresscode {
+      background: linear-gradient(rgba(11,38,56,.55), rgba(11,38,56,.68)),
+        url('images/157.jpg') center/cover no-repeat;
+      color: var(--white);
+    }
+
+    #dresscode .eyebrow { color: var(--dior-gold); }
+
+    #dresscode .section-title,
+    #dresscode p,
+    #dresscode strong {
+      color: var(--white);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, .45);
+    }
+
+    @keyframes fadeInSlow {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+      .event-grid { grid-template-columns: 1fr; }
+      .top-nav { overflow-x: auto; justify-content: center; }
+    }
+  .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,38,56,.45),rgba(11,38,56,.12))}.hero .quote{max-width:650px;text-shadow:0 2px 10px #0008}.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.attendance{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}.btn{cursor:pointer;font-family:inherit}.choice{background:transparent;color:var(--black)}.choice[aria-pressed=true]{background:var(--black);color:var(--white)}.integrated{max-width:630px;margin:26px auto 0;padding:24px;border:1px solid var(--line);background:#ffffff55}.fields,.song-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:left}.integrated label{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;display:block}.integrated input,.integrated select{width:100%;padding:12px;margin:5px 0 10px;border:1px solid var(--line);background:white;color:var(--black);font:inherit;font-size:16px;border-radius:4px}.integrated [role=status]{font-size:.85rem}.song-row{border-bottom:1px solid var(--line);margin-bottom:12px;padding-bottom:10px}.secondary{background:transparent;color:var(--black)}.btn:disabled{opacity:.5;cursor:not-allowed}[hidden]{display:none!important}@media(max-width:600px){.fields,.song-row{grid-template-columns:1fr}.integrated{padding:16px}.gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.hero{min-height:100svh}}@media(prefers-reduced-motion:reduce){.fade-in{opacity:1;transform:none}*{animation:none!important;transition:none!important}} </style>
+</head>
+
+<body>
+  
+
+  <nav class="top-nav">
+    <a href="#evento">Evento</a>
+    <a href="#asistencia">Asistencia</a>
+    <a href="#dresscode">Dress code</a>
+    <a href="#instagram">Instagram</a>
+  </nav>
+
+  <header class="hero" id="inicio">
+    <div class="hero-content">
+      <h1>Priscila</h1>
+      <p class="sub">mis xv</p>
+      <p class="quote">“Hay momentos únicos que merecen ser compartidos. ¡Me encantaría que seas parte de este día tan especial!”</p>
+    </div>
+  </header>
+
+  <section id="countdown" class="fade-in">
+    <span class="eyebrow">Cuenta regresiva</span>
+    <h2 class="section-title">16 · 01 · 27</h2>
+
+    <div class="countdown-wrap">
+      <div class="count-item">
+        <strong id="days">00</strong>
+        <span>días</span>
+      </div>
+
+      <div class="count-item">
+        <strong id="hours">00</strong>
+        <span>horas</span>
+      </div>
+
+      <div class="count-item">
+        <strong id="mins">00</strong>
+        <span>min</span>
+      </div>
+
+      <div class="count-item">
+        <strong id="secs">00</strong>
+        <span>seg</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="evento" class="fade-in">
+    <span class="eyebrow">Evento</span>
+    <h2 class="section-title">Información</h2>
+
+    <div class="event-grid">
+      <article class="event-item">
+        <h3>Fecha</h3>
+        <p>16 de enero de 2027</p>
+      </article>
+
+      <article class="event-item">
+        <h3>Horario</h3>
+        <p>21:30 h</p>
+      </article>
+
+      <article class="event-item">
+        <h3>Lugar</h3>
+        <p>Bancarios, Saladillo</p>
+      </article>
+
+      <article class="event-item">
+        <h3>Cómo llegar</h3>
+        <a
+          href="https://www.google.com/maps/search/?api=1&amp;query=Salón+Bancarios+Saladillo"
+          target="_blank"
+          class="btn"
+        >
+          Ver ubicación
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <section id="asistencia" class="fade-in">
+    <span class="eyebrow">Confirmación</span>
+    <h2 class="section-title">Asistencia</h2>
+
+    <div class="text-block">
+      <p>Confirmar asistencia antes del <strong>4 de enero de 2027</strong>.</p>
+      <div class="attendance"><button type="button" class="btn choice" data-value="Sí">¡Sí, voy!</button><button type="button" class="btn choice" data-value="No">No podré asistir</button></div><form id="rsvp" class="integrated" hidden><input type="hidden" name="asistencia"><div class="fields"><label>Nombre<input name="nombre" required maxlength="100" autocomplete="given-name"></label><label>Apellido<input name="apellido" required maxlength="100" autocomplete="family-name"></label><label id="food">Preferencia alimentaria<select name="alimentacion"><option>Sin restricciones</option><option>Vegetariano/a</option><option>Vegano/a</option><option>Celíaco/a (sin TACC)</option><option>Otra</option></select></label><label id="detail">Observaciones (opcional)<input name="detalle" maxlength="250"></label></div><button class="btn" type="submit">Enviar respuesta</button><p role="status" aria-live="polite"></p></form>
+    </div>
+  </section>
+
+  <section id="dresscode" class="fade-in">
+    <span class="eyebrow">Código de vestimenta</span>
+    <h2 class="section-title">Elegante sport</h2>
+  </section>
+
+
+
+  <section id="galeria" class="fade-in">
+    <span class="eyebrow">Galería</span>
+    <h2 class="section-title">Momentos</h2>
+
+    <div class="gallery"><img src="images/006.jpg" alt="Priscila foto 1" loading="lazy">
+<img src="images/015.jpg" alt="Priscila foto 2" loading="lazy">
+<img src="images/046.jpg" alt="Priscila foto 3" loading="lazy">
+<img src="images/086.jpg" alt="Priscila foto 4" loading="lazy">
+<img src="images/109.jpg" alt="Priscila foto 5" loading="lazy">
+<img src="images/141.jpg" alt="Priscila foto 6" loading="lazy">
+<img src="images/157.jpg" alt="Priscila foto 7" loading="lazy">
+<img src="images/183.jpg" alt="Priscila foto 8" loading="lazy">
+<img src="images/198.jpg" alt="Priscila foto 9" loading="lazy"></div>
+  </section>
+
+  <section id="instagram" class="fade-in">
+    <span class="eyebrow" style="color: var(--powder);">Instagram</span>
+
+    <h2 class="section-title insta-user">Compartí tus momentos</h2>
+
+    <p class="text-block">Compartí tus fotos de la noche en Instagram.</p>
+  </section>
+
+  <section id="canciones" class="fade-in">
+    <span class="eyebrow">Música</span>
+    <h2 class="section-title">Sugerir canciones</h2>
+
+    <div class="text-block">
+      <p>Podés sugerir canciones para compartir esta noche.</p>
+      <button type="button" class="btn" id="songToggle" aria-expanded="false">Sugerir canción</button><form id="songs" class="integrated" hidden><p>Podés sugerir hasta cinco canciones.</p><div id="songRows"></div><button type="button" class="btn secondary" id="addSong">+ Agregar canción</button><button type="submit" class="btn">Enviar sugerencias</button><p role="status" aria-live="polite"></p></form>
+    </div>
+  </section>
+
+  <footer>
+    Priscila · Mis XV
+  </footer>
+
+  <div class="modal" id="modal">
+    <img id="modal-img" src="" alt="Imagen ampliada">
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    const eventDate = new Date("2027-01-16T21:30:00-03:00");
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = eventDate - now;
+
+      const d = Math.max(0, Math.floor(diff / (1000 * 60 * 60 * 24)));
+      const h = Math.max(0, Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)));
+      const m = Math.max(0, Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)));
+      const s = Math.max(0, Math.floor((diff % (1000 * 60)) / 1000));
+
+      document.getElementById("days").textContent = String(d).padStart(2, "0");
+      document.getElementById("hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("mins").textContent = String(m).padStart(2, "0");
+      document.getElementById("secs").textContent = String(s).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const hero = document.querySelector(".hero");
+
+    window.addEventListener("scroll", () => {
+      const offset = Math.min(window.scrollY * 0.25, 120);
+      hero.style.backgroundPosition = `center calc(50% + ${offset}px)`;
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.16 });
+
+    document.querySelectorAll(".fade-in").forEach((element) => {
+      observer.observe(element);
+    });
+
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modal-img");
+
+    document.querySelectorAll(".gallery img").forEach((img) => {
+      img.addEventListener("click", () => {
+        modal.style.display = "flex";
+        modalImg.src = img.src;
+      });
+    });
+
+    modal.addEventListener("click", () => {
+      modal.style.display = "none";
+    });
+
+  const rsvp=document.querySelector('#rsvp'), songs=document.querySelector('#songs'), rows=document.querySelector('#songRows');document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{document.querySelectorAll('.choice').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));rsvp.hidden=false;rsvp.elements.asistencia.value=b.dataset.value;document.querySelector('#food').hidden=b.dataset.value==='No';document.querySelector('#detail').hidden=b.dataset.value==='No';});
+function addSong(){if(rows.children.length>=5)return;const row=document.createElement('div');row.className='song-row';row.innerHTML='<label>Canción<input name="cancion" required maxlength="150"></label><label>Artista<input name="artista" required maxlength="150"></label><button type="button" class="secondary btn remove">Quitar</button>';row.querySelector('button').onclick=()=>{if(rows.children.length>1)row.remove();document.querySelector('#addSong').disabled=rows.children.length>=5};rows.append(row);document.querySelector('#addSong').disabled=rows.children.length>=5}addSong();document.querySelector('#addSong').onclick=addSong;document.querySelector('#songToggle').onclick=e=>{songs.hidden=!songs.hidden;e.target.setAttribute('aria-expanded',String(!songs.hidden))};
+function send(payload){return new Promise((resolve,reject)=>{const endpoint=window.PRISCILA_ENDPOINT;if(!endpoint||!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint)){reject(Error('Los formularios todavía no están habilitados.'));return}const requestId=crypto.randomUUID();const frame=document.createElement('iframe');frame.name='response_'+requestId;frame.hidden=true;document.body.append(frame);const post=document.createElement('form');post.method='POST';post.action=endpoint;post.target=frame.name;post.hidden=true;for(const [name,value] of Object.entries({requestId,payload:JSON.stringify(payload)})){const input=document.createElement('input');input.name=name;input.value=value;post.append(input)}document.body.append(post);let timer;function finish(ok,msg){clearTimeout(timer);window.removeEventListener('message',receive);post.remove();frame.remove();ok?resolve(msg):reject(Error(msg))}function receive(e){let host;try{host=new URL(e.origin).hostname}catch{return}if(host!=='script.google.com'&&host!=='script.googleusercontent.com'&&!host.endsWith('.googleusercontent.com'))return;if(e.data?.source!=='priscila-xv'||e.data.requestId!==requestId)return;finish(e.data.ok,e.data.message)}window.addEventListener('message',receive);timer=setTimeout(()=>finish(false,'No pudimos verificar el envío. Consultá antes de repetirlo.'),25000);post.submit()})}
+async function submit(form,payload){const status=form.querySelector('[role=status]'),button=form.querySelector('[type=submit]');button.disabled=true;status.textContent='Enviando…';try{status.textContent=await send(payload);form.reset();if(form===songs){rows.replaceChildren();addSong()}else{document.querySelectorAll('.choice').forEach(x=>x.setAttribute('aria-pressed','false'));button.hidden=true}}catch(e){status.textContent=e.message}finally{button.disabled=false}}
+rsvp.addEventListener('submit',e=>{e.preventDefault();const data=Object.fromEntries(new FormData(rsvp));if(data.asistencia==='No'){data.alimentacion='';data.detalle=''}submit(rsvp,{tipo:'asistencia',...data})});document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{rsvp.querySelector('[type=submit]').hidden=false}));songs.addEventListener('submit',e=>{e.preventDefault();submit(songs,{tipo:'canciones',canciones:[...rows.children].map(row=>({cancion:row.querySelector('[name=cancion]').value,artista:row.querySelector('[name=artista]').value}))})});
+  </script>
+</body>
+</html>
