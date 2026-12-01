@@ -340,6 +340,16 @@
 .gallery-prev{left:max(4px,env(safe-area-inset-left));top:50%;transform:translateY(-50%)}
 .gallery-next{right:max(4px,env(safe-area-inset-right));top:50%;transform:translateY(-50%)}
 @media(max-width:600px){.modal img{max-width:calc(100% - 48px);max-height:calc(100% - 80px)}.gallery-prev{left:0}.gallery-next{right:0}.gallery-control{background:rgba(0,0,0,.30)}}
+
+/* Dos galerías de cuatro fotos y cierre de regalos */
+.photo-section .gallery{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1120px;margin:0 auto;gap:12px}
+@media(max-width:900px){.photo-section .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+#galeria2{padding-top:48px;padding-bottom:60px}
+#regalos{text-align:center;padding:60px 8vw 72px}
+.gift-icon{display:block;width:52px;height:52px;color:var(--bordeaux);margin:0 auto 18px}
+.gift-text{max-width:620px}
+.gift-text p{margin:0 auto 12px}
+.gift-text .gift-intro{font-weight:500;margin-bottom:14px}
 </style>
 </head>
 
@@ -440,19 +450,15 @@
 
 
 
-  <section id="galeria" class="fade-in">
+  <section id="galeria" class="fade-in photo-section">
     <span class="eyebrow">Galería</span>
     <h2 class="section-title">Momentos</h2>
-
-    <div class="gallery"><img src="images/006.jpg" alt="Priscila foto 1" loading="lazy">
-<img src="images/015.jpg" alt="Priscila foto 2" loading="lazy">
-<img src="images/046.jpg" alt="Priscila foto 3" loading="lazy">
-<img src="images/086.jpg" alt="Priscila foto 4" loading="lazy">
-<img src="images/109.jpg" alt="Priscila foto 5" loading="lazy">
-<img src="images/141.jpg" alt="Priscila foto 6" loading="lazy">
-<img src="images/157.jpg" alt="Priscila foto 7" loading="lazy">
-<img src="images/183.jpg" alt="Priscila foto 8" loading="lazy">
-<img src="images/198.jpg" alt="Priscila foto 9" loading="lazy"></div>
+    <div class="gallery">
+      <img src="images/006.jpg" alt="Priscila foto 1" loading="lazy">
+      <img src="images/015.jpg" alt="Priscila foto 2" loading="lazy">
+      <img src="images/046.jpg" alt="Priscila foto 3" loading="lazy">
+      <img src="images/086.jpg" alt="Priscila foto 4" loading="lazy">
+    </div>
   </section>
 
   <section id="instagram" class="fade-in">
@@ -470,6 +476,29 @@
     <div class="text-block">
       <p>Podés sugerir canciones para compartir esta noche.</p>
       <button type="button" class="btn" id="songToggle" aria-expanded="false">Sugerir canción</button><form id="songs" class="integrated" hidden><p>Podés sugerir hasta cinco canciones.</p><div id="songRows"></div><button type="button" class="btn secondary" id="addSong">+ Agregar canción</button><button type="submit" class="btn">Enviar sugerencias</button><p role="status" aria-live="polite"></p></form>
+    </div>
+  </section>
+
+  <section id="galeria2" class="fade-in photo-section">
+    <span class="eyebrow">Galería</span>
+    <h2 class="section-title">Más momentos</h2>
+    <div class="gallery">
+      <img src="images/109.jpg" alt="Priscila foto 5" loading="lazy">
+      <img src="images/141.jpg" alt="Priscila foto 6" loading="lazy">
+      <img src="images/157.jpg" alt="Priscila foto 7" loading="lazy">
+      <img src="images/183.jpg" alt="Priscila foto 8" loading="lazy">
+    </div>
+  </section>
+
+  <section id="regalos" class="fade-in">
+    <svg class="gift-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="5" y="17" width="38" height="8" rx="1"/>
+      <path d="M8 25v17h32V25M24 17v25M24 17C12 17 9 10 13 7c4-3 9 3 11 10Zm0 0C36 17 39 10 35 7c-4-3-9 3-11 10Z"/>
+    </svg>
+    <h2 class="section-title">Regalos</h2>
+    <div class="text-block gift-text">
+      <p class="gift-intro">¡Tu presencia es el regalo más importante!</p>
+      <p>Pero si deseás hacerme un obsequio, en el salón encontrarás un buzón donde dejar tu sobre.</p>
     </div>
   </section>
 
