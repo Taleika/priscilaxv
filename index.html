@@ -302,7 +302,7 @@
 
     #dresscode {
       background: linear-gradient(rgba(11,38,56,.55), rgba(11,38,56,.68)),
-        url('images/183.jpg') center 25%/cover no-repeat;
+        url('images/dresscode.jpg') center 25%/cover no-repeat;
       color: var(--white);
     }
 
@@ -328,6 +328,17 @@
   .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,38,56,.45),rgba(11,38,56,.12))}.hero .quote{max-width:650px;text-shadow:0 2px 10px #0008}.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.attendance{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}.btn{cursor:pointer;font-family:inherit}.choice{background:transparent;color:var(--black)}.choice[aria-pressed=true]{background:var(--black);color:var(--white)}.integrated{max-width:630px;margin:26px auto 0;padding:24px;border:1px solid var(--line);background:#ffffff55}.fields,.song-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:left}.integrated label{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;display:block}.integrated input,.integrated select{width:100%;padding:12px;margin:5px 0 10px;border:1px solid var(--line);background:white;color:var(--black);font:inherit;font-size:16px;border-radius:4px}.integrated [role=status]{font-size:.85rem}.song-row{border-bottom:1px solid var(--line);margin-bottom:12px;padding-bottom:10px}.secondary{background:transparent;color:var(--black)}.btn:disabled{opacity:.5;cursor:not-allowed}[hidden]{display:none!important}@media(max-width:600px){.fields,.song-row{grid-template-columns:1fr}.integrated{padding:16px}.gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.hero{min-height:100svh}}@media(prefers-reduced-motion:reduce){.fade-in{opacity:1;transform:none}*{animation:none!important;transition:none!important}} .hero-content{top:clamp(85px,15vh,160px)}@media(max-width:600px){.hero-content{top:clamp(75px,14vh,135px)}}
 #dresscode{min-height:clamp(250px,32vw,380px);display:flex;flex-direction:column;justify-content:center;}
 @media(max-width:600px){#dresscode{background-position:center,center 20%;min-height:280px;}}
+
+.modal{background:rgba(0,0,0,.94);touch-action:pan-y}
+.modal img{max-width:calc(100% - 88px);max-height:calc(100% - 72px);object-fit:contain;user-select:none}
+.gallery-control{position:absolute;display:grid;place-items:center;width:44px;height:44px;padding:10px;border:0;border-radius:50%;background:rgba(0,0,0,.18);color:rgba(255,255,255,.82);cursor:pointer;z-index:2;transition:background .2s,color .2s}
+.gallery-control svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.gallery-control:hover,.gallery-control:focus-visible{background:rgba(255,255,255,.14);color:#fff}
+.gallery-close{top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right))}
+.gallery-close svg{width:17px;height:17px}
+.gallery-prev{left:max(4px,env(safe-area-inset-left));top:50%;transform:translateY(-50%)}
+.gallery-next{right:max(4px,env(safe-area-inset-right));top:50%;transform:translateY(-50%)}
+@media(max-width:600px){.modal img{max-width:calc(100% - 48px);max-height:calc(100% - 80px)}.gallery-prev{left:0}.gallery-next{right:0}.gallery-control{background:rgba(0,0,0,.30)}}
 </style>
 </head>
 
@@ -465,8 +476,11 @@
     Priscila · Mis XV
   </footer>
 
-  <div class="modal" id="modal">
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Galería de fotos" aria-hidden="true">
+    <button type="button" class="gallery-control gallery-close" aria-label="Cerrar galería"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button type="button" class="gallery-control gallery-prev" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
     <img id="modal-img" src="" alt="Imagen ampliada">
+    <button type="button" class="gallery-control gallery-next" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
   </div>
 
   <script>window.PRISCILA_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyBUpAC0VrZlQjqqkqBPcQHbMfSTCqdZ0fEhZAfosOumcSC9eoqwX8Sx_A3fhkZVMnD/exec';</script>
@@ -512,18 +526,59 @@
 
     const modal = document.getElementById("modal");
     const modalImg = document.getElementById("modal-img");
-
-    document.querySelectorAll(".gallery img").forEach((img) => {
-      img.addEventListener("click", () => {
-        modal.style.display = "flex";
-        modalImg.src = img.src;
-      });
-    });
-
-    modal.addEventListener("click", () => {
+    const galleryPhotos = [...document.querySelectorAll(".gallery img")];
+    const galleryClose = modal.querySelector(".gallery-close");
+    const galleryPrev = modal.querySelector(".gallery-prev");
+    const galleryNext = modal.querySelector(".gallery-next");
+    let galleryIndex = 0, galleryOpen = false, priorFocus = null, priorOverflow = "";
+    function showGalleryPhoto(index) {
+      galleryIndex = (index + galleryPhotos.length) % galleryPhotos.length;
+      const photo = galleryPhotos[galleryIndex];
+      modalImg.src = photo.currentSrc || photo.src;
+      modalImg.alt = photo.alt;
+    }
+    function openGallery(index) {
+      priorFocus = document.activeElement;
+      priorOverflow = document.body.style.overflow;
+      showGalleryPhoto(index);
+      galleryOpen = true;
+      modal.style.display = "flex";
+      modal.setAttribute("aria-hidden","false");
+      document.body.style.overflow = "hidden";
+      galleryClose.focus({preventScroll:true});
+    }
+    function closeGallery() {
+      if(!galleryOpen)return;
+      galleryOpen = false;
       modal.style.display = "none";
+      modal.setAttribute("aria-hidden","true");
+      document.body.style.overflow = priorOverflow;
+      if(priorFocus)priorFocus.focus({preventScroll:true});
+    }
+    galleryPhotos.forEach((photo,index)=>{
+      photo.tabIndex=0;
+      photo.setAttribute("role","button");
+      photo.addEventListener("click",()=>openGallery(index));
+      photo.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openGallery(index)}});
     });
-
+    galleryClose.addEventListener("click",closeGallery);
+    galleryPrev.addEventListener("click",()=>showGalleryPhoto(galleryIndex-1));
+    galleryNext.addEventListener("click",()=>showGalleryPhoto(galleryIndex+1));
+    modal.addEventListener("click",e=>{if(e.target===modal)closeGallery()});
+    document.addEventListener("keydown",e=>{
+      if(!galleryOpen)return;
+      if(e.key==="Escape"){e.preventDefault();closeGallery()}
+      if(e.key==="ArrowLeft"){e.preventDefault();showGalleryPhoto(galleryIndex-1)}
+      if(e.key==="ArrowRight"){e.preventDefault();showGalleryPhoto(galleryIndex+1)}
+      if(e.key==="Tab"){
+        const controls=[galleryClose,galleryPrev,galleryNext],i=controls.indexOf(document.activeElement);
+        e.preventDefault();controls[(i+(e.shiftKey?-1:1)+controls.length)%controls.length].focus();
+      }
+    });
+    let swipeX=0,swipeY=0;
+    modalImg.addEventListener("touchstart",e=>{swipeX=e.changedTouches[0].clientX;swipeY=e.changedTouches[0].clientY},{passive:true});
+    modalImg.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-swipeX,dy=e.changedTouches[0].clientY-swipeY;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)showGalleryPhoto(galleryIndex+(dx<0?1:-1))},{passive:true});
+    
   const rsvp=document.querySelector('#rsvp'), songs=document.querySelector('#songs'), rows=document.querySelector('#songRows');document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{document.querySelectorAll('.choice').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));rsvp.hidden=false;rsvp.elements.asistencia.value=b.dataset.value;document.querySelector('#food').hidden=b.dataset.value==='No';document.querySelector('#detail').hidden=b.dataset.value==='No';});
 function addSong(){if(rows.children.length>=5)return;const row=document.createElement('div');row.className='song-row';row.innerHTML='<label>Canción<input name="cancion" required maxlength="150"></label><label>Artista<input name="artista" required maxlength="150"></label><button type="button" class="secondary btn remove">Quitar</button>';row.querySelector('button').onclick=()=>{if(rows.children.length>1)row.remove();document.querySelector('#addSong').disabled=rows.children.length>=5};rows.append(row);document.querySelector('#addSong').disabled=rows.children.length>=5}addSong();document.querySelector('#addSong').onclick=addSong;document.querySelector('#songToggle').onclick=e=>{songs.hidden=!songs.hidden;e.target.setAttribute('aria-expanded',String(!songs.hidden))};
 function send(payload){return new Promise((resolve,reject)=>{const endpoint=window.PRISCILA_ENDPOINT;if(!endpoint||!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint)){reject(Error('Los formularios todavía no están habilitados.'));return}const requestId=crypto.randomUUID();const frame=document.createElement('iframe');frame.name='response_'+requestId;frame.hidden=true;document.body.append(frame);const post=document.createElement('form');post.method='POST';post.action=endpoint;post.target=frame.name;post.hidden=true;for(const [name,value] of Object.entries({requestId,payload:JSON.stringify(payload)})){const input=document.createElement('input');input.name=name;input.value=value;post.append(input)}document.body.append(post);let timer;function finish(ok,msg){clearTimeout(timer);window.removeEventListener('message',receive);post.remove();frame.remove();ok?resolve(msg):reject(Error(msg))}function receive(e){let host;try{host=new URL(e.origin).hostname}catch{return}if(host!=='script.google.com'&&host!=='script.googleusercontent.com'&&!host.endsWith('.googleusercontent.com'))return;if(e.data?.source!=='priscila-xv'||e.data.requestId!==requestId)return;finish(e.data.ok,e.data.message)}window.addEventListener('message',receive);timer=setTimeout(()=>finish(false,'No pudimos verificar el envío. Consultá antes de repetirlo.'),25000);post.submit()})}
